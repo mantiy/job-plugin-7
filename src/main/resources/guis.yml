@@ -1,0 +1,148 @@
+# ============================================================
+#  guis.yml - texts, items and slots of the menus
+# ============================================================
+# After editing run /job reload.
+# Slots are counted from 1:  1 = top left, 27 = bottom right (small chest, 3 rows).
+# Colors: &a &c ... or hex like &#C77DFF
+# Placeholders you can use are written in the comment above each group.
+#
+# NOTE: for now this file controls the BATTLE PASS menus.
+
+battle-pass:
+  # The black panes around everything.
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+
+  premium-status-yes: "&aACTIVE"
+  premium-status-no: "&cnot owned"
+
+  # ----------------------------------------------------------
+  # Main menu opened by /job pass
+  # Placeholders: %level% %max% %points% %points_into_level% %points_per_level%
+  #   %claimed_free% %claimed_premium% %available_free% %available_premium%
+  #   %premium_status% %buy_message%
+  # ----------------------------------------------------------
+  main:
+    title: "&8Battle Pass"
+    free:
+      slot: 12
+      material: BOOK
+      name: "&a&lBattle Pass"
+      lore:
+        - "&7The free pass. Everyone has it."
+        - " "
+        - "&7Claimed: &f%claimed_free%&7/&f%max%"
+        - "&7Ready to claim: &a%available_free%"
+        - " "
+        - "&eClick to open"
+    info:
+      slot: 14
+      material: NETHER_STAR
+      name: "&d&lYour Progress"
+      lore:
+        - "&7Level: &f%level%&7/&f%max%"
+        - "&7Points: &f%points_into_level%&7/&f%points_per_level% &8to next level"
+        - "&7Premium: %premium_status%"
+        - " "
+        - "&8Every job action gives points."
+        - "&8Unclaimed rewards burn when the month ends."
+    premium:
+      slot: 16
+      material: ENCHANTED_BOOK
+      glow: true
+      name: "&6&lPremium Battle Pass"
+      lore:
+        - "&7Bigger rewards on every level."
+        - " "
+        - "&7Status: %premium_status%"
+        - "&7Claimed: &f%claimed_premium%&7/&f%max%"
+        - "&7Ready to claim: &a%available_premium%"
+        - " "
+        - "&eClick to open"
+
+  # ----------------------------------------------------------
+  # Reward pages (7 levels per page)
+  # Placeholders: everything above plus %page% %pages% %track% %track_claimed% %track_available%
+  # ----------------------------------------------------------
+  rewards:
+    title-free: "&8Battle Pass - Page %page%/%pages%"
+    title-premium: "&8Premium Pass - Page %page%/%pages%"
+    # Slot of the first reward. The next 6 rewards follow it. The status item sits right above each reward.
+    first-reward-slot: 11
+
+    back:
+      slot: 1
+      material: RED_DYE
+      name: "&c&lBack"
+      lore:
+        - "&7Return to the main menu"
+    prev:
+      slot: 19
+      material: ARROW
+      name: "&e&l<< Previous page"
+    next:
+      slot: 27
+      material: ARROW
+      name: "&e&lNext page >>"
+    info:
+      slot: 23
+      material: WRITABLE_BOOK
+      name: "&d&l%track% Pass Progress"
+      lore:
+        - "&7Claimed: &f%track_claimed%&7/&f%max%"
+        - "&7Ready to claim: &a%track_available%"
+        - "&7Your level: &f%level%"
+
+    # One line per extra reward in the item lore (%line% is the reward text)
+    reward-line: "&7- &f%line%"
+
+    # Placeholders: %level% %money% %missing% (+ everything above)
+    # %rewards% = list of extra rewards, %hint% = the hint of the current state
+    reward:
+      name: "&e&lLevel %level%"
+      lore:
+        - "&7Money: &a%money% $"
+        - "%rewards%"
+        - " "
+        - "%hint%"
+    hint-claimable:
+      - "&a&lClick to claim!"
+    hint-locked:
+      - "&cLocked. &7%missing% more level(s) to go."
+    hint-needs-premium:
+      - "&6Needs the Premium pass."
+    # The icon of levels that have no item reward (only money)
+    icons:
+      money-free:
+        material: GOLD_INGOT
+      money-premium:
+        material: EMERALD
+      bonus-free:
+        material: CHEST
+      bonus-premium:
+        material: ENDER_CHEST
+
+    # What replaces a reward after it was claimed
+    claimed-reward:
+      material: BLACK_STAINED_GLASS_PANE
+      name: "&8Level %level% claimed"
+
+    # The item above each reward
+    status:
+      claimable:
+        material: LIME_STAINED_GLASS_PANE
+        name: "&a&lCan claim now"
+      locked:
+        material: RED_STAINED_GLASS_PANE
+        name: "&c&lLocked"
+        lore:
+          - "&7Reach level &f%level%"
+      needs-premium:
+        material: ORANGE_STAINED_GLASS_PANE
+        name: "&6&lPremium only"
+        lore:
+          - "&7%buy_message%"
+      claimed:
+        material: GRAY_STAINED_GLASS_PANE
+        name: "&7&lClaimed"
